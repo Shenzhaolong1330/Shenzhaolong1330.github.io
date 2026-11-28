@@ -92,7 +92,7 @@ window.homepage = {
       "links": []
     },
     {
-      "title": "Robotic Agents",
+      "title": "Agentic Robotics",
       "organization": "",
       "description": "Robotic agent demonstrations for real-world manipulation tasks.",
       "video": "assets/demos/agentic.mp4",
@@ -100,11 +100,11 @@ window.homepage = {
       "width": 1280,
       "height": 720,
       "image": "",
-      "imageAlt": "Robotic Agents demonstration",
+      "imageAlt": "Agentic Robotics demonstration",
       "links": []
     },
     {
-      "title": "Robotic Agents RSI",
+      "title": "Agentic Robotics RSI",
       "description": "Autonomous exploration and long-duration execution with robotic agents.",
       "videos": [
         {
