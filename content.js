@@ -15,9 +15,9 @@ window.homepage = {
   "photo": "https://avatars.githubusercontent.com/u/129477019?v=4",
 
   "bio": [
-    "I'm a second-year Ph.D. student in [Rfly Lab](https://rfly.buaa.edu.cn/) at [Beihang University (BUAA)](https://www.buaa.edu.cn/), jointly training at [Zhongguancun Academy (ZGCA)](https://www.bza.edu.cn/). I am supervised by Prof. [Quan Quan](https://shi.buaa.edu.cn/quanquan/zh_CN/index.htm) and Prof. [Kai Chen](https://www.bza.edu.cn/teacher/64014f93a18f41bc88551bf9f248e4cd). Previously, I received my bachelor's degree from [Northeastern University (NEU)](https://www.neu.edu.cn/).",
-    "I'm also a robotics research intern at [DeepCybo](https://deepcybo.site/), working on robotic agents and policy post-training for real-world robotic deployment.",
-    "My earlier research focused on learning-based control. Since starting my Ph.D. in 2025, my research has focused on advanced robot learning at ZGCA.",
+    "I'm a second-year Ph.D. student in the [Rfly Lab](https://rfly.buaa.edu.cn/) at [Beihang University (BUAA)](https://www.buaa.edu.cn/), with joint doctoral training at [Zhongguancun Academy (ZGCA)](https://www.bza.edu.cn/). I am supervised by Prof. [Quan Quan](https://shi.buaa.edu.cn/quanquan/zh_CN/index.htm) and Dr. [Kai Chen](https://www.bza.edu.cn/teacher/64014f93a18f41bc88551bf9f248e4cd). I received my bachelor's degree from [Northeastern University (NEU)](https://www.neu.edu.cn/).",
+    "I'm also a robotics research intern at [DeepCybo](https://deepcybo.site/), working on robotic agents and policy post-training for real-world tasks.",
+    "My earlier work focused on learning-based control. Since starting my Ph.D. in 2025, I have focused on real-world reinforcement learning, robotic agents, and cross-embodiment policy learning.",
     "My goal is to develop robot policies that generalize across tasks and environments while remaining reliable in the physical world."
   ],
 
@@ -35,6 +35,10 @@ window.homepage = {
       "url": "https://github.com/Shenzhaolong1330"
     },
     {
+      "label": "X",
+      "url": "https://x.com/zhaolong1330"
+    },
+    {
       "label": "ORCID",
       "url": "https://orcid.org/0000-0003-1330-1833"
     }
@@ -45,25 +49,31 @@ window.homepage = {
     {
       "date": "Jun. 2026",
       "text": "I led Team DeepCyboZGCA in the [ICRA 2026 What Bimanuals Can Do (WBCD)](https://wbcdcompetition.github.io/) Competition. Our team placed 2nd nationally and 3rd globally in the XtalPi Lab Experiments track.",
-      "image": "assets/news/WBCD.jpg",
+      "image": "assets/news/WBCD-web.webp",
+      "imageFull": "assets/news/WBCD.jpg",
+      "width": 1280,
+      "height": 858,
       "imageAlt": "WBCD 2026 competition award photograph"
     },
     {
       "date": "Jun. 2026",
-      "text": "Our paper on D-learning ([Reptile-D-Learning](https://arxiv.org/pdf/2606.25659)) was accepted to IROS 2026.",
+      "text": "Our paper [Reptile-D-Learning](https://arxiv.org/pdf/2606.25659) was accepted to IROS 2026.",
     },
     {
       "date": "Mar. 2026",
       "text": "My interview with CCTV aired on [CCTV-13's Morning News (朝闻天下)](https://content-static.cctvnews.cctv.com/snow-book/video.html?item_id=2106778134502029508).",
-      "image": "assets/demos/interview.png",
+      "image": "assets/demos/interview-web.webp",
+      "imageFull": "assets/demos/interview.png",
+      "width": 1280,
+      "height": 718,
     },
     {
       "date": "Jun. 2025",
-      "text": "Our paper on D-learning ([DL-Clip](https://ieeexplore.ieee.org/abstract/document/11247028/)) was accepted to IROS 2025.",
+      "text": "Our paper [DL-Clip](https://ieeexplore.ieee.org/abstract/document/11247028/) was accepted to IROS 2025.",
     },
     {
       "date": "Feb. 2025",
-      "text": "Our paper on D-learning ([DOPT](https://doi.org/10.1109/ICRA55743.2025.11127827)) was accepted to ICRA 2025.",
+      "text": "Our paper [DOPT](https://doi.org/10.1109/ICRA55743.2025.11127827) was accepted to ICRA 2025.",
     }
   ],
 
@@ -74,6 +84,9 @@ window.homepage = {
       "organization": "",
       "description": "Learning manipulation through interaction with the physical world.",
       "video": "assets/demos/rl.mp4",
+      "poster": "assets/demos/rl.webp",
+      "width": 1280,
+      "height": 720,
       "image": "",
       "imageAlt": "Real-World Reinforcement Learning demonstration",
       "links": []
@@ -83,20 +96,30 @@ window.homepage = {
       "organization": "",
       "description": "Robotic agent demonstrations for real-world manipulation tasks.",
       "video": "assets/demos/agentic.mp4",
+      "poster": "assets/demos/agentic.webp",
+      "width": 1280,
+      "height": 720,
       "image": "",
       "imageAlt": "Robotic Agents demonstration",
       "links": []
     },
     {
       "title": "Robotic Agents RSI",
+      "description": "Autonomous exploration and long-duration execution with robotic agents.",
       "videos": [
         {
           "video": "assets/demos/during-rsi-web.mp4",
+          "poster": "assets/demos/during-rsi-web.webp",
+          "width": 960,
+          "height": 540,
           "caption": "During RSI: 10+ hours of autonomous exploration"
         },
         {
           "video": "assets/demos/after-rsi-web.mp4",
-          "caption": "After stabilization: 24+ hours of stable operation without intervention"
+          "poster": "assets/demos/after-rsi-web.webp",
+          "width": 960,
+          "height": 540,
+          "caption": "After stabilization: 24+ hours of operation without intervention"
         }
       ]
     },
@@ -105,6 +128,9 @@ window.homepage = {
       "organization": "",
       "description": "Coordinated dual-arm manipulation using policies learned from demonstrations.",
       "video": "assets/demos/il.mp4",
+      "poster": "assets/demos/il.webp",
+      "width": 1280,
+      "height": 720,
       "image": "",
       "imageAlt": "Bimanual Imitation Learning demonstration",
       "links": []
@@ -114,6 +140,9 @@ window.homepage = {
       "organization": "",
       "description": "Demonstrations of complex and precise robot manipulation tasks.",
       "video": "assets/demos/complex.mp4",
+      "poster": "assets/demos/complex.webp",
+      "width": 960,
+      "height": 720,
       "image": "",
       "imageAlt": "Complex Manipulation demonstration",
       "links": []
@@ -123,6 +152,9 @@ window.homepage = {
       "organization": "",
       "description": "Footage from our participation in the ICRA 2026 What Bimanuals Can Do ([WBCD](https://wbcdcompetition.github.io/)) competition.",
       "video": "assets/demos/competition.mp4",
+      "poster": "assets/demos/competition.webp",
+      "width": 1280,
+      "height": 720,
       "image": "",
       "imageAlt": "WBCD 2026 Competition demonstration",
       "links": [
@@ -138,7 +170,7 @@ window.homepage = {
   "platforms": [
     {
       "title": "Franka Platform",
-      "description": "A single Franka arm for robot manipulation. It supports experiments with imitation learning, alongside an open-source teleoperation toolkit with multiple teleoperators.",
+      "description": "A single-arm Franka platform for imitation learning and manipulation research, with an open-source toolkit for teleoperation and data collection.",
       "image": "assets/platforms/franka.jpeg",
       "links": [
         {
@@ -153,7 +185,7 @@ window.homepage = {
     },
     {
       "title": "Bimanual Robot Platforms",
-      "description": "These bimanual platforms support our research experiments and participation in the ICRA [WBCD](https://wbcdcompetition.github.io/) competition. Code is available below.",
+      "description": "Bimanual platforms for manipulation research and the ICRA [WBCD](https://wbcdcompetition.github.io/) competition.",
       "image": "assets/platforms/supported_robots.jpg",
       "links": [
         {
@@ -167,6 +199,9 @@ window.homepage = {
       "description": "A dexterous manipulation platform combining depth and tactile perception with human demonstrations to support research on fine-grained interaction.",
       // "image": "assets/platforms/dexterous.png",
       "video": "assets/platforms/dex.mp4",
+      "poster": "assets/platforms/dex.webp",
+      "width": 1920,
+      "height": 1080,
       "links": [
         {
           "label": "code",
@@ -183,7 +218,7 @@ window.homepage = {
       "title": "Identifying Embodiment Gaps as Context for Cross-Embodiment Robotic Policy Learning",
       "image": "assets/researchs/inside-overview.webp",
       "imageAlt": "INSIDE overview: observation and dynamics gaps between robot embodiments",
-      "description": "Inspired by system identification, INSIDE uses measured motion as a common reference to infer how different robots respond to commands and how their sensors observe that motion. These dynamics and observation cues help a shared manipulation policy adapt across robot embodiments.",
+      "description": "Inspired by system identification, INSIDE uses measured motion to infer observation and dynamics contexts from robot interactions. These contexts help a shared manipulation policy adapt to differences in sensing and control across embodiments.",
       "links": [
         {
           "label": "video",
@@ -684,7 +719,7 @@ window.homepage = {
       ],
       "venue": "Findings of EMNLP 2026",
       "selected": false,
-      "description": "A frozen generalist and a trainable specialist preserve visual-language knowledge while learning embodied control.",
+      "description": "A frozen generalist and a trainable specialist preserve vision-language knowledge while learning embodied control.",
       "image": "assets/researchs/twinbrainvla.png",
       "links": [
         {
@@ -828,13 +863,16 @@ window.homepage = {
   "talks": [
     {
       "title": "WBCD 2026 Technical Talk",
-      "description": "I was invited to give a technical talk sharing our solutions in the [WBCD](https://wbcdcompetition.github.io/) 2026 competition.",
-      "image": "assets/talks/Talks.jpg",
+      "description": "An invited technical talk on our approach to the [WBCD](https://wbcdcompetition.github.io/) 2026 competition.",
+      "image": "assets/talks/Talks-web.webp",
+      "imageFull": "assets/talks/Talks.jpg",
+      "width": 1280,
+      "height": 961,
     }
   ],
 
   // Footer
-  "updated": "September 2026",
+  "updated": "November 2026",
 
   // Saved education data (not currently displayed)
   "education": [

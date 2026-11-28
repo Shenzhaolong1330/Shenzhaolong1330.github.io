@@ -42,23 +42,42 @@
       wrapper.append(link); parent.append(wrapper);
     });
   }
+  function loadVideo(video) {
+    if (!video.getAttribute('src') && video.dataset.src) {
+      video.src = video.dataset.src;
+      video.load();
+    }
+  }
   function media(item) {
     const box = make('div', '', 'visual');
     if (safeURL(item.video)) {
       box.classList.add('video-visual');
       const video = make('video');
-      video.src = item.video; video.controls = true; video.muted = true; video.loop = true; video.playsInline = true; video.preload = 'metadata';
+      video.dataset.src = item.video;
+      video.controls = true; video.muted = true; video.defaultMuted = true;
+      video.loop = true; video.playsInline = true; video.preload = 'none';
+      if (item.width && item.height) { video.width = item.width; video.height = item.height; }
+      // Manual playback remains available when autoplay is disabled or blocked.
+      video.addEventListener('pointerdown', () => loadVideo(video), { once: true });
+      video.addEventListener('focus', () => loadVideo(video), { once: true });
       video.setAttribute('aria-label', item.imageAlt || item.title);
       video.append(document.createTextNode('Your browser does not support embedded video.'));
       const fallback = make('a', 'Open video', 'video-fallback'); fallback.href = item.video;
       video.addEventListener('error', () => { fallback.hidden = false; });
       fallback.hidden = true;
       box.append(fallback);
-      if (safeURL(item.image)) video.poster = item.image;
+      const poster = safeURL(item.poster) || safeURL(item.image);
+      if (poster) video.poster = poster;
       box.append(video);
     } else if (safeURL(item.image)) {
       box.classList.add('image-visual');
-      const img = make('img'); img.src = item.image; img.alt = item.imageAlt || item.title; img.loading = 'lazy'; box.append(img);
+      const img = make('img'); img.src = item.image; img.alt = item.imageAlt || item.title;
+      img.loading = 'lazy'; img.decoding = 'async';
+      if (item.width && item.height) { img.width = item.width; img.height = item.height; }
+      if (safeURL(item.imageFull)) {
+        const link = make('a'); link.href = item.imageFull; link.title = 'View full-size image';
+        link.append(img); box.append(link);
+      } else box.append(img);
     } else {
       const label = make('div', '', 'visual-label');
       box.classList.add('image-placeholder');
@@ -73,7 +92,8 @@
     if (item.image || item.video || publication || options.reserveImage) article.append(media(item));
     else article.classList.add('text-entry');
     const body = make('div'); const title = make('h3');
-    const target = (item.links || []).find(link => safeURL(link.url));
+    const target = (item.links || []).find(link => safeURL(link.url) &&
+      (!publication || ['paper', 'preprint', 'project', 'project page'].includes(String(link.label).toLowerCase())));
     if (target && !options.plainTitle) { const a = make('a', item.title); a.href = target.url; title.append(a); }
     else title.textContent = item.title;
     body.append(title);
@@ -96,6 +116,7 @@
   function demoEntry(item) {
     const clips = item.videos?.length ? item.videos : [{ ...item, caption: item.description }];
     const article = make('article', '', 'entry demo-entry');
+    if (clips.length === 1) article.classList.add('demo-single');
     const heading = make('h3');
     const target = (item.links || []).find(link => safeURL(link.url));
     if (target) {
@@ -104,6 +125,7 @@
       heading.append(link);
     } else heading.textContent = item.title;
     article.append(heading);
+    if (item.videos?.length && item.description) article.append(rich('p', item.description, 'demo-intro'));
     const frames = make('div', '', 'demo-frames');
     clips.forEach(clip => {
       const figure = make('figure');
@@ -162,8 +184,10 @@
     if (safeURL(item.image)) {
       const details = make('details', '', 'news-photo');
       details.append(make('summary', 'View photo'));
-      const link = make('a'); link.href = item.image;
-      const img = make('img'); img.src = item.image; img.alt = item.imageAlt || 'News photograph'; img.loading = 'lazy';
+      const link = make('a'); link.href = safeURL(item.imageFull) || item.image;
+      const img = make('img'); img.src = item.image; img.alt = item.imageAlt || 'News photograph';
+      img.loading = 'lazy'; img.decoding = 'async';
+      if (item.width && item.height) { img.width = item.width; img.height = item.height; }
       link.append(img); details.append(link); li.append(details);
     }
     if (item.isNew) li.append(make('span', 'New', 'badge')); $('news').append(li);
@@ -185,14 +209,19 @@
   (data.talks || []).forEach(item => $('talks').append(entry(item, false)));
   $('talks-empty').hidden = Boolean(data.talks?.length);
   const videos = document.querySelectorAll('video');
+  const autoplayVideos = !window.matchMedia('(prefers-reduced-motion: reduce)').matches && !navigator.connection?.saveData;
   if ('IntersectionObserver' in window) {
     const videoObserver = new IntersectionObserver(entries => entries.forEach(entry => {
-      if (entry.isIntersecting) entry.target.play().catch(() => {});
-      else entry.target.pause();
-    }), { threshold: 0.25 });
+      const visible = entry.isIntersecting && entry.intersectionRatio >= 0.25;
+      if (!visible) entry.target.pause();
+      else if (autoplayVideos) {
+        loadVideo(entry.target);
+        entry.target.play().catch(() => {});
+      }
+    }), { threshold: [0, 0.25] });
     videos.forEach(video => videoObserver.observe(video));
   } else {
-    videos.forEach(video => { video.autoplay = true; video.play().catch(() => {}); });
+    videos.forEach(video => loadVideo(video));
   }
   $('footer-name').textContent = data.name; $('updated').textContent = data.updated;
 })();
