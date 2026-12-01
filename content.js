@@ -247,27 +247,6 @@ window.homepage = {
       "selected": true
     },
     {
-      "title": "Under Pressure: Characterizing the Reliability of Learned Rewards in Real-World Robot Reinforcement Learning",
-      "image": "assets/researchs/underpressure.png",
-      "description": "Under Pressure examines how reward pressure and task structure affect the reliability of learned rewards in real-world reinforcement learning. It also explores static screening and offline RL as ways to select reward configurations.",
-      "links": [],
-      "authors": [
-        "Zhaolong Shen",
-        "Chenyu Su",
-        "Shijie Lian",
-        "Bin Yu",
-        "Xiaopeng Lin",
-        "Haipeng Cao",
-        "Weiwei Shang",
-        "Zhirui Zhang",
-        "Cong Huang",
-        "Kai Chen",
-        "Quan Quan"
-      ],
-      "venue": "AAAI 2027",
-      "selected": true
-    },
-    {
       "title": "Beyond Local Success: Harnessing Robotic Agents for Consequence-Aware Skill Execution via Failure Backtracing",
       "image": "assets/researchs/beyondlocalsuccess.png",
       "description": "Beyond Local Success studies how robotic agents can trace failures to earlier actions in their execution history and adjust subsequent skills to account for the consequences.",
@@ -287,6 +266,27 @@ window.homepage = {
         "Quan Quan"
       ],
       "venue": "Under review",
+      "selected": true
+    },
+    {
+      "title": "Under Pressure: Characterizing the Reliability of Learned Rewards in Real-World Robot Reinforcement Learning",
+      "image": "assets/researchs/underpressure.png",
+      "description": "Under Pressure examines how reward pressure and task structure affect the reliability of learned rewards in real-world reinforcement learning. It also explores static screening and offline RL as ways to select reward configurations.",
+      "links": [],
+      "authors": [
+        "Zhaolong Shen",
+        "Chenyu Su",
+        "Shijie Lian",
+        "Bin Yu",
+        "Xiaopeng Lin",
+        "Haipeng Cao",
+        "Weiwei Shang",
+        "Zhirui Zhang",
+        "Cong Huang",
+        "Kai Chen",
+        "Quan Quan"
+      ],
+      "venue": "AAAI 2027",
       "selected": true
     },
     {
