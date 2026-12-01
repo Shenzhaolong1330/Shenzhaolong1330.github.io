@@ -47,6 +47,10 @@ window.homepage = {
   // 1. News
   "news": [
     {
+      "date": "Dec. 2026",
+      "text": "Our paper [Under Pressure](https://aaai.org/conference/aaai/aaai-27/) was accepted to AAAI 2027.",
+    },
+    {
       "date": "Jun. 2026",
       "text": "I led Team DeepCyboZGCA in the [ICRA 2026 What Bimanuals Can Do (WBCD)](https://wbcdcompetition.github.io/) Competition. Our team placed 2nd nationally and 3rd globally in the XtalPi Lab Experiments track.",
       "image": "assets/news/WBCD-web.webp",
@@ -260,7 +264,7 @@ window.homepage = {
         "Kai Chen",
         "Quan Quan"
       ],
-      "venue": "Under review",
+      "venue": "AAAI 2027",
       "selected": true
     },
     {
@@ -437,7 +441,7 @@ window.homepage = {
         "Lei Zhang",
         "Kai Chen"
       ],
-      "venue": "arXiv preprint, 2026",
+      "venue": "AAAI 2027",
       "selected": false,
       "description": "Selecting demonstrations through reusable manipulation primitives and their transitions for more efficient VLA imitation learning.",
       "image": "assets/researchs/sieve.png",
@@ -752,7 +756,7 @@ window.homepage = {
         "Bojun Cheng",
         "Kai Chen"
       ],
-      "venue": "arXiv preprint, 2025",
+      "venue": "AAAI 2027",
       "selected": false,
       "description": "Transferring supervision from human egocentric video to improve embodied understanding and downstream robot control.",
       "image": "assets/researchs/physbrain.png",
